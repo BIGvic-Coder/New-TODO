@@ -1,0 +1,150 @@
+/* Reset and base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #89f7fe, #66a6ff);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Container */
+.todo-app {
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  padding: 40px 30px 60px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.todo-app h2 {
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+.todo-app h2 img {
+  width: 30px;
+}
+
+/* Input Row */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f1f3f6;
+  border-radius: 30px;
+  padding-left: 20px;
+  margin-bottom: 25px;
+  transition: all 0.3s ease;
+}
+
+.row input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  padding: 10px;
+}
+
+.row button {
+  border: none;
+  outline: none;
+  padding: 14px 30px;
+  background: #ff5945;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 30px;
+  transition: 0.3s ease;
+}
+
+.row button:hover {
+  background: #e14a37;
+  transform: scale(1.05);
+}
+
+/* List */
+ul {
+  list-style: none;
+}
+
+ul li {
+  position: relative;
+  font-size: 17px;
+  padding: 14px 8px 14px 45px;
+  user-select: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid #eee;
+}
+
+ul li:hover {
+  background-color: #f9f9f9;
+}
+
+ul li::before {
+  content: "";
+  position: absolute;
+  height: 22px;
+  width: 22px;
+  border-radius: 50%;
+  background-image: url("./image/checkbox2.jpg");
+  background-size: cover;
+  background-position: center;
+  top: 14px;
+  left: 10px;
+}
+
+ul li.checked {
+  color: #999;
+  text-decoration: line-through;
+}
+
+ul li.checked::before {
+  background-image: url("./image/checked2.jpg");
+}
+
+/* Delete icon */
+ul li span {
+  position: absolute;
+  right: 0;
+  top: 7px;
+  width: 35px;
+  height: 35px;
+  font-size: 20px;
+  color: #555;
+  text-align: center;
+  line-height: 35px;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+ul li span:hover {
+  background-color: #ff5945;
+  color: white;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .row button {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+
+  .todo-app {
+    padding: 30px 20px 50px;
+  }
+}
